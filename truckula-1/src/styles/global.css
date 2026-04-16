@@ -1,0 +1,86 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --nav-blue: #1a73e8;
+  --nav-green: #34a853;
+  --nav-orange: #ff6d00;
+  --nav-red: #ea4335;
+  --nav-dark: #1c1c1e;
+  --nav-panel: rgba(255,255,255,0.96);
+  --nav-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  --radius: 12px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--nav-dark);
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root { height: 100vh; }
+
+.map-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+/* Panel inferior */
+.bottom-panel {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--nav-panel);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 16px;
+  box-shadow: var(--nav-shadow);
+  color: var(--nav-dark);
+  z-index: 100;
+}
+
+/* Botón de reporte */
+.report-btn {
+  position: fixed;
+  bottom: 160px; right: 20px;
+  width: 56px; height: 56px;
+  background: var(--nav-orange);
+  border: none; border-radius: 50%;
+  color: #fff; font-size: 22px;
+  cursor: pointer;
+  box-shadow: var(--nav-shadow);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 101;
+  transition: transform 0.2s;
+}
+.report-btn:hover { transform: scale(1.1); }
+
+/* Buscador */
+.search-bar {
+  position: fixed;
+  top: 16px; left: 16px; right: 16px;
+  background: var(--nav-panel);
+  border-radius: 28px;
+  padding: 12px 20px;
+  box-shadow: var(--nav-shadow);
+  display: flex; align-items: center; gap: 10px;
+  z-index: 100;
+  color: var(--nav-dark);
+}
+.search-bar input {
+  border: none; outline: none;
+  font-size: 16px; flex: 1;
+  background: transparent;
+}
+
+/* Alerta de tráfico */
+.traffic-alert {
+  background: #fff3cd;
+  border-left: 4px solid var(--nav-orange);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #6b4c00;
+  display: flex; align-items: center; gap: 8px;
+}
