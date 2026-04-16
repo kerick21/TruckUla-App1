@@ -101,10 +101,33 @@ export default function MapPage() {
     return () => socket.off('new_report')
   }, [socket])
 
+  // Dibujar ruta en el mapa
+  const handleRouteSelected = (routeData) => {
+    setRoute(routeData)
+    if (mapRef.current && routeData.geometry) {
+      // Dibujar línea de ruta
+      if (mapRef.current.getSource('route')) {
+        mapRef.current.getSource('route').setData(routeData.geometry)
+      } else {
+        mapRef.current.addSource('route', {
+          type: 'geojson',
+          data: routeData.geometry
+        })
+        mapRef.current.addLayer({
+          id: 'route',
+          type: 'line',
+          source: 'route',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#00BCD4', 'line-width': 4 }
+        })
+      }
+    }
+  }
+
   return (
     <div className="map-container">
       <div ref={mapContainer} style={{ width: '100%', height: '100vh' }} />
-      <SearchBar map={mapRef} />
+      <SearchBar map={mapRef} onRouteSelected={handleRouteSelected} />
       <TrafficAlerts reports={reports} />
       <ReportButton position={position} socket={socket} />
       <BottomPanel route={route} position={position} />
